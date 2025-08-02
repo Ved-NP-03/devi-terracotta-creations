@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Devi Terracotta Creations</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            plugins: [tailwind.typography],
+        }
+    </script>
+    <style>
+        :root {
+            --bg: #fef3c7;
+            --text: #1f2937;
+            --card-bg: #ffffff;
+            --modal-bg: #ffffff;
+        }
+
+        .dark-mode {
+            --bg: #1f2937;
+            --text: #f9fafb;
+            --card-bg: #374151;
+            --modal-bg: #111827;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            transition: background-color 0.5s ease, color 0.5s ease;
+        }
+
+        .card,
+        .modal-content {
+            background-color: var(--card-bg);
+            color: var(--text);
+        }
+
+        .modal-content {
+            background-color: var(--modal-bg);
+        }
+
+        @keyframes scaleIn {
+            0% {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .animate-scaleIn {
+            animation: scaleIn 0.3s ease-out forwards;
+        }
+    </style>
+</head>
+
+<body id="theme-body" class="transition-all duration-300">
+
+    <!-- Header -->
+    <header class="shadow p-4 flex flex-col sm:flex-row items-center justify-between gap-4"
+        style="background-color: var(--card-bg); color: var(--text);">
+        <div class="flex items-center gap-3">
+            <img src="/assets/images/logo.jpg" alt="Logo"
+                class="h-14 w-14 md:h-16 md:w-16 object-cover rounded-full shadow-md" />
+            <h1 class="text-3xl font-extrabold tracking-wide text-red-700" style="color: var(--text);">Devi Terracotta
+                Creations</h1>
+        </div>
+        <div class="flex gap-2 items-center w-full sm:w-auto">
+            <input id="searchInput" type="text" placeholder="Search products..."
+                class="flex-1 px-3 py-2 border rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-red-300"
+                style="background-color: var(--bg); color: var(--text);">
+            <button id="theme-toggle" class="p-2 rounded-full border transition duration-300 hover:scale-105"
+                style="background-color: var(--bg); color: var(--text);">
+                <!-- Moon (for light theme) -->
+                <svg id="icon-moon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M21 12.79A9 9 0 1111.21 3a7 7 0 109.79 9.79z" />
+                </svg>
+                <!-- Sun (for dark theme), hidden by default -->
+                <svg id="icon-sun" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 hidden" fill="none"
+                    viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364 6.364l-1.414-1.414M7.05 7.05L5.636 5.636m12.728 0l-1.414 1.414M7.05 16.95l-1.414 1.414M12 8a4 4 0 100 8 4 4 0 000-8z" />
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Product Gallery -->
+    <main
+        class="prose prose-sm md:prose p-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 transition-colors"
+        id="product-grid">
+        <!-- Cards will be generated here -->
+    </main>
+
+    <!-- Modal -->
+    <div id="modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="modal-content rounded-xl shadow-2xl max-w-md w-full mx-4 relative animate-scaleIn">
+            <button id="modal-close"
+                class="absolute top-2 right-2 text-gray-500 hover:text-red-600 text-xl font-bold">&times;</button>
+            <img id="modal-image" src="" alt="" class="w-full max-h-[400px] object-contain rounded-t-xl">
+            <div class="p-4">
+                <h2 id="modal-name" class="text-lg font-bold mb-1"></h2>
+                <p id="modal-dimensions" class="text-sm opacity-80"></p>
+                <p id="modal-price" class="text-xl font-extrabold text-white-500 dark:text-black-500 mt-2"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script -->
+    <script src="script.js"></script>
+</body>
+
+</html>
